@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santiago Angarita Hurtado — Senior Data Analyst Interactive Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Rail -->
+    <aside id="sidebar" class="sidebar" aria-label="Product Portfolio Navigation">
+      <div class="sidebar-header">
+        <div class="brand-mark" aria-hidden="true">SA</div>
+        <div class="brand-meta">
+          <div id="sidebar-name" class="brand-name">Santiago Angarita Hurtado</div>
+          <div class="brand-role">Senior Data Analyst · Huge Inc</div>
+        </div>
+        <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Close navigation">✕</button>
+      </div>
+
+      <div class="sidebar-section-label">Interactive Products</div>
+      <nav id="product-nav" class="product-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="demo-pill">
+          <span class="pulse-dot"></span>
+          <span>Live Mock Data Sandbox</span>
+        </div>
+        <p class="sidebar-note">
+          All figures are realistic mock datasets built to demonstrate stakeholder-ready analytics products.
+        </p>
+        <button id="open-profile-modal-sidebar" class="btn btn-secondary btn-sm btn-full">
+          Customize Analyst Profile
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Executive Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-root">Analytics Showcase</span>
+            <span class="breadcrumb-sep">/</span>
+            <span id="topbar-current-title" class="breadcrumb-current">Portfolio Hub</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="stakeholder-select-wrap" title="Filter or highlight products by stakeholder audience">
+            <span class="select-label">Audience:</span>
+            <select id="global-stakeholder-filter" class="select-input select-sm">
+              <option value="All Stakeholders">All Stakeholders</option>
+              <option value="VP of Growth">VP of Growth</option>
+              <option value="E-Commerce Lead">E-Commerce Lead</option>
+              <option value="RevOps / Sales">RevOps / Sales</option>
+              <option value="Marketing Ops">Marketing Ops</option>
+              <option value="Finance / CFO">Finance / CFO</option>
+              <option value="Executive">Executive</option>
+            </select>
+          </label>
+
+          <a href="hr-version/index.html" class="btn btn-secondary btn-sm" title="Switch to simplified HR / non-technical portfolio">
+            HR / Non-Tech View ↗
+          </a>
+          <button id="btn-tour" class="btn btn-ghost btn-sm" title="Start guided stakeholder walkthrough">
+            Guided Tour
+          </button>
+          <button id="btn-export-brief" class="btn btn-ghost btn-sm" title="Print or save executive summary as PDF">
+            Print / PDF Brief
+          </button>
+          <button id="btn-theme-toggle" class="icon-btn" title="Toggle light / dark mode" aria-label="Toggle theme">
+            ◐
+          </button>
+          <button id="open-profile-modal" class="btn btn-primary btn-sm">
+            Edit Profile
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Product Stage -->
+      <main id="app-content" class="content-stage" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Profile Personalization Modal -->
+  <div id="profile-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="profile-modal-title">Customize Analyst Profile</h2>
+          <p class="modal-subtitle">Personalize the portfolio identity for your stakeholder demos (saved locally in your browser).</p>
+        </div>
+        <button id="close-profile-modal" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <form id="profile-form" class="modal-body">
+        <div class="form-grid">
+          <label class="field">
+            <span>Full Name</span>
+            <input type="text" name="name" required />
+          </label>
+          <label class="field">
+            <span>Role / Title</span>
+            <input type="text" name="title" required />
+          </label>
+          <label class="field field-full">
+            <span>Executive Tagline</span>
+            <textarea name="tagline" rows="2" required></textarea>
+          </label>
+          <label class="field">
+            <span>Location</span>
+            <input type="text" name="location" />
+          </label>
+          <label class="field">
+            <span>Experience</span>
+            <input type="text" name="experience" />
+          </label>
+          <label class="field">
+            <span>Contact Email</span>
+            <input type="email" name="email" />
+          </label>
+          <label class="field">
+            <span>Availability Status</span>
+            <input type="text" name="availability" />
+          </label>
+          <label class="field field-full">
+            <span>Core Stack (comma-separated)</span>
+            <input type="text" name="stack" />
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="reset-profile-btn" class="btn btn-ghost">Reset to Demo</button>
+          <div class="modal-footer-right">
+            <button type="button" id="cancel-profile-btn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Final Automated Report Preview Modal (Google Slides Style) -->
+  <div id="report-preview-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="report-preview-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header" style="padding:14px 20px;">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+          <div class="gslides-header-icon" aria-hidden="true">❐</div>
+          <div style="min-width:0;">
+            <h2 id="report-preview-title" style="font-size:16px;">Automated Presentation Deck</h2>
+            <p id="report-preview-subtitle" class="modal-subtitle">Google Slides Preview</p>
+          </div>
+        </div>
+        <button id="close-report-preview-modal" class="icon-btn" aria-label="Close report preview">✕</button>
+      </div>
+      <div id="report-preview-body" class="modal-scroll-body"></div>
+      <div class="modal-footer" style="padding:12px 20px;margin-top:0;">
+        <button type="button" id="report-preview-copy" class="btn btn-secondary btn-sm">Copy Speaker Notes</button>
+        <div class="modal-footer-right">
+          <button type="button" id="report-preview-csv" class="btn btn-secondary btn-sm">Download CSV</button>
+          <button type="button" id="report-preview-print" class="btn btn-primary btn-sm">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guided Stakeholder Tour Banner / Modal -->
+  <div id="tour-banner" class="tour-banner" hidden>
+    <div class="tour-content">
+      <div class="tour-badge">Stakeholder Walkthrough · <span id="tour-step-counter">1 / 6</span></div>
+      <div id="tour-step-title" class="tour-title"></div>
+      <p id="tour-step-desc" class="tour-desc"></p>
+    </div>
+    <div class="tour-controls">
+      <button id="tour-prev" class="btn btn-secondary btn-sm">Prev</button>
+      <button id="tour-next" class="btn btn-primary btn-sm">Next Product →</button>
+      <button id="tour-close" class="icon-btn" aria-label="Exit tour">✕</button>
+    </div>
+  </div>
+
+  <!-- Tooltip container for SVG charts -->
+  <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+
+  <script defer src="data/mockData.js"></script>
+  <script defer src="components/charts.js"></script>
+  <script defer src="components/views.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
